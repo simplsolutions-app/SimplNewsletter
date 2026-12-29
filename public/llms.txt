@@ -1,0 +1,18 @@
+# The Wire by SchoolAmplified
+
+> The Wire turns a school's rough notes and updates into a finished newsletter, for districts, school admins and principals.
+
+You describe the update in notes or bullet points, review the first draft, then publish it to the school's archive, feed and PDF.
+
+## Public pages
+
+- [The Wire](https://simplnewsletter.onrender.com/): What the product does and who it is for.
+- [Sign in or sign up](https://simplnewsletter.onrender.com/login): Member and admin access.
+
+## Sign-in
+
+The newsletter builder, school settings and member lists are private and need an account.
+
+## Related
+
+- [SchoolAmplified](https://schoolamplified.ai/): The company behind The Wire.
