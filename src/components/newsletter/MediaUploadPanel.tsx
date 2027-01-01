@@ -1,4 +1,5 @@
 "use client";
+import { NativeVideoEdit } from "./NativeVideoEdit";
 
 import imageCompression from "browser-image-compression";
 import { useEffect, useMemo, useState, type DragEvent } from "react";
@@ -66,7 +67,7 @@ export function MediaUploadPanel({ assets: externalAssets = [], document, onAsse
   const photoUploads = assets.filter((asset) => asset.type.startsWith("image/")).length;
   const otherUploads = assets.filter((asset) => !asset.type.startsWith("image/")).length;
 
-  const handleFiles = async (fileList: FileList | null) => {
+  const handleFiles = async (fileList: FileList | File[] | null) => {
     if (!fileList?.length) {
       return;
     }
@@ -118,6 +119,7 @@ export function MediaUploadPanel({ assets: externalAssets = [], document, onAsse
         return mergedAssets;
       });
       setMessage(nextAssets.length === 1 ? "1 file uploaded." : `${nextAssets.length} files uploaded.`);
+      return true;
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : "Upload failed.";
       setMessage(errorMessage);
@@ -218,6 +220,17 @@ export function MediaUploadPanel({ assets: externalAssets = [], document, onAsse
           </div>
         ) : null}
       </label>
+      {canUpload && acceptedExtensions.includes("video/mp4") && (
+        <NativeVideoEdit key={document.workspace.schoolId + ":" + document.id}
+          title="Newsletter highlight" label="Choose a video and trim it for this issue"
+          disabled={uploading} action="Upload copy to this issue"
+          maxBytes={(document.workspace.mediaConstraints.find(c => c.type === "video")?.maxSizeMb ?? 5) * 1024 ** 2}
+          accept={async file => {
+            validateFile(file, document);
+            if (!await handleFiles([file])) throw Error("Could not upload this copy. Check your school access and try again.");
+            return "Copy uploaded to this issue.";
+          }} />
+      )}
 
       <div className="mt-6 grid gap-3">
         {assets.map((asset) => (
